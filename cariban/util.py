@@ -100,7 +100,7 @@ def merge_allomorphs(form):
 def xify(text):
     ids = []
     for word in text.split(" "):
-        ids.append(re.sub(r'([X])\1+', r'\1', re.sub("[^(\-|\=|\~)|]", "X", word)))
+        ids.append(re.sub(r'([X])\1+', r'\1', re.sub(r"[^(\-|\=|\~)|]", "X", word)))
     return " ".join(ids)
 
 
@@ -300,16 +300,16 @@ def generate_markup(string: str, html=True):
 
     for pattern, repl in [
         ("'(.*?)'", r"‘\1’"),
-        ("morph:([a-z\_0-9]*)\|?([\u00BF-\u1FFF\u2C00-\uD7FF\(\)\w]*[\-\=]?)",
+        (r"morph:([a-z\_0-9]*)\|?([\u00BF-\u1FFF\u2C00-\uD7FF\(\)\w]*[\-\=]?)",
             lambda m: morph_lk(m.groups()[0], m.groups()[1])),
         ("lg:([a-z]*)", lambda m: lang_lk(m.groups()[0])),
-        ("cons:([a-z\_0-9]*)", lambda m: cons_lk(m.groups()[0])),
-        ("cogset:([a-z\_0-9]*)", lambda m: cogset_lk(m.groups()[0])),
-        ("psrc:([a-z\_0-9\[\]\-]*)", lambda m: src_lk(m.groups()[0], parens=True)),
-        ("src:([a-z\_0-9\[\]\-]*)", lambda m: src_lk(m.groups()[0])),
-        ("ex:([a-z\_0-9\-]*)", lambda m: render_ex(m.groups()[0])),
-        ("obj:([\w\-\(\)]*)", lambda m: '<i>{}</i>'.format(m.groups()[0])),
-        ("rc:([\w\-\(\)]*)", lambda m: '<i>*{}</i>'.format(m.groups()[0])),
+        (r"cons:([a-z\_0-9]*)", lambda m: cons_lk(m.groups()[0])),
+        (r"cogset:([a-z\_0-9]*)", lambda m: cogset_lk(m.groups()[0])),
+        (r"psrc:([a-z\_0-9\[\]\-]*)", lambda m: src_lk(m.groups()[0], parens=True)),
+        (r"src:([a-z\_0-9\[\]\-]*)", lambda m: src_lk(m.groups()[0])),
+        (r"ex:([a-z\_0-9\-]*)", lambda m: render_ex(m.groups()[0])),
+        (r"obj:([\w\-\(\)]*)", lambda m: '<i>{}</i>'.format(m.groups()[0])),
+        (r"rc:([\w\-\(\)]*)", lambda m: '<i>*{}</i>'.format(m.groups()[0])),
     ]:
         string = re.sub(pattern, repl, string)
 
@@ -373,7 +373,7 @@ def intransitive_construction_paradigm(construction, html=True):
     for entry in function_paradigms():
         new_entry = entry
         # if re.match("\d(\+\d)?\w", entry["Function"]) and "." not in entry["Function"]:
-        if re.match("\d(\+\d)?S", entry["Function"]) and "." not in entry["Function"]:
+        if re.match(r"\d(\+\d)?S", entry["Function"]) and "." not in entry["Function"]:
             new_entry["S"] = entry["Function"].replace("S","")
         else:
             continue
@@ -443,11 +443,11 @@ def transitive_construction_paradigm(construction, html=True):
     entries = []
     for entry in function_paradigms():
         new_entry = {k: v for k, v in entry.items()}
-        if re.match("\d(\+\d)?P", entry["Function"]):
+        if re.match(r"\d(\+\d)?P", entry["Function"]):
             new_entry["P"] = entry["Function"]#.replace("P","")
             new_entry["S"] = ""
             new_entry["A"] = ""
-        elif re.match("\d(\+\d)?A", entry["Function"]):
+        elif re.match(r"\d(\+\d)?A", entry["Function"]):
             new_entry["P"] = ""
             new_entry["S"] = ""
             new_entry["A"] = entry["Function"]#.replace("A","")

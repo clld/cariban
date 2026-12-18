@@ -16,7 +16,7 @@ _('Units')
 
 
 def notfound(request):
-    raise HTTPFound(location='/')
+    return HTTPFound(location='/')
 
 
 def main(global_config, **settings):
@@ -24,15 +24,15 @@ def main(global_config, **settings):
     """
     settings['route_patterns'] = {
         'unitparameters': '/functions',
-        'unitparameter': '/function/{id:[^/\.]+}',
+        'unitparameter': r'/function/{id:[^/\.]+}',
         'units': '/morphemes',
-        'unit': '/morpheme/{id:[^/\.]+}',
-        'construction': '/construction/{id:[^/\.]+}',
+        'unit': r'/morpheme/{id:[^/\.]+}',
+        'construction': r'/construction/{id:[^/\.]+}',
         'sentences': '/examples',
-        'sentence': '/example/{id:[^/\.]+}',
-        'cognateset': '/cognateset/{id:[^/\.]+}',
+        'sentence': r'/example/{id:[^/\.]+}',
+        'cognateset': r'/cognateset/{id:[^/\.]+}',
         'phylogenys': '/phylogenies',
-        'phylogeny': '/phylogeny/{id:[^/\.]+}',
+        'phylogeny': r'/phylogeny/{id:[^/\.]+}',
     }
     
     settings["clld.github_repos"] = "clld/cariban"

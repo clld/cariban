@@ -88,6 +88,10 @@ class Cognate(Base):
     counterpart_pk = sa.Column(sa.Integer, sa.ForeignKey('morpheme.pk'))
     counterpart = sa.orm.relationship(Morpheme, backref='counterparts')
 
+    @property
+    def id(self):
+        return f'Cognate{self.pk}'
+
 
 @implementer(IPage)
 class Page(Base, IdNameDescriptionMixin):
